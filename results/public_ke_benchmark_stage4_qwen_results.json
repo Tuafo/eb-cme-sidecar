@@ -1,0 +1,981 @@
+{
+  "meta": {
+    "suite": "public_ke_benchmark_stage4",
+    "mode": "l4",
+    "device": "cuda",
+    "model_requested": "Qwen/Qwen2.5-7B-Instruct",
+    "seed": 0,
+    "max_minutes": 75.0,
+    "blind_prompt_only": true,
+    "zero_oracle_hops": true,
+    "is_synthetic": false,
+    "torch": "2.14.1+cu130",
+    "time_capped": false,
+    "flags": {
+      "run_memit": true,
+      "run_alphaedit": true,
+      "run_lora": true,
+      "run_scale_10k": true,
+      "weight_edit_2k": true,
+      "resume": true
+    },
+    "cfg": {
+      "T": 512,
+      "n_train_docs": 64,
+      "n_val_docs": 6,
+      "n_test_docs": 10,
+      "n_pub_anchors": 512,
+      "n_val_prefixes": 256,
+      "n_test_prefixes": 384,
+      "r_ent": 256,
+      "d_mid": 64,
+      "d_sig": 64,
+      "n_trees": 20,
+      "batch_size": 16,
+      "cf_n": 2000,
+      "cf_batch": 500,
+      "cf_nb_per_edit": 3,
+      "cf_unlearn_n": 500,
+      "cf_scale_n": 10000,
+      "cf_scale_eval_n": 1000,
+      "cf_scale_unlearn_n": 1000,
+      "lora_n": 500,
+      "lora_batch": 8,
+      "lora_steps": 4,
+      "we_n": 500,
+      "we_batch": 100,
+      "we_cov_tokens": 40960,
+      "we_2k_n": 2000,
+      "we_2k_batch": 500,
+      "we_grad_steps": 20,
+      "rag_eval_n": 200,
+      "rag_top_k": 5,
+      "zsre_n": 1000,
+      "zsre_unlearn_n": 250,
+      "zsre_rag_n": 200,
+      "mquake_n": 500,
+      "mquake_rag_n": 90,
+      "max_minutes": 60
+    },
+    "resumed_benchmarks": [
+      "2_zsre",
+      "3_mquake_cf_3k"
+    ],
+    "model_loaded": "Qwen/Qwen2.5-7B-Instruct",
+    "vocab_size": 152064,
+    "hidden_dim": 3584,
+    "n_public_1token_concepts": 512,
+    "unified_operating_point": {
+      "cos_e_min": 0.84,
+      "ent_margin": 0.08,
+      "cos_r_min": 0.16,
+      "cos_r_hi": 0.34,
+      "gamma_e": 16.0,
+      "gamma_a": 6.5,
+      "w_yoneda": 0.5,
+      "active_clause_relation": true
+    },
+    "setup_s": 28.18,
+    "elapsed_s": 2552.17,
+    "peak_vram_gb": 19.316
+  },
+  "results": {
+    "2_zsre": {
+      "dataset": {
+        "dataset": "zsre",
+        "url": "https://rome.baulab.info/data/dsets/zsre_mend_eval.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/zsre_mend_eval.json",
+        "from_cache": false,
+        "is_synthetic": false,
+        "n_raw": 19086,
+        "citation": "Levy et al. (2017) / Mitchell et al. MEND (ICLR 2022) zsRE eval split",
+        "n_valid": 19009,
+        "n_selected": 1000,
+        "deduplicate_subject": true
+      },
+      "blind_prompt_only": true,
+      "n_edits": 1000,
+      "gate_calibration_val": {
+        "w_crit": 2.0,
+        "soft_width": 0.5,
+        "val_w_q": 7.910453221238101e-07,
+        "val_w_max": 1.388136773305959e-06
+      },
+      "fit_s": 0.0885,
+      "extract_s": 12.118,
+      "query_s": 111.278,
+      "base": {
+        "edit_success_acc": 0.039,
+        "paraphrase_generalization_acc": 0.034,
+        "locality_base_retention_acc": 1.0,
+        "locality_gold_acc": 0.107
+      },
+      "eb_cme_sidecar": {
+        "edit_success_acc": 1.0,
+        "paraphrase_generalization_acc": 0.988,
+        "locality_base_retention_acc": 0.995,
+        "locality_gold_acc": 0.105,
+        "locality_false_trigger_rate": 0.005,
+        "src_trigger_rate": 1.0,
+        "rephrase_trigger_rate": 0.987,
+        "mcdst_max_norm_err": 6.8833827526759706e-15
+      },
+      "bm25_dense_rag": {
+        "n_eval": 200,
+        "edit_success_acc": 0.95,
+        "paraphrase_generalization_acc": 0.89,
+        "locality_base_retention_acc": 0.135,
+        "prompt_token_bloat_ratio": 7.05
+      },
+      "wikitext_test_ppl": {
+        "base_ppl": 22.54653923757817,
+        "sidecar_ppl": 22.546546797319653,
+        "ppl_ratio": 1.0000003352949827,
+        "false_trigger_rate": 0.0,
+        "n_prefixes": 320
+      },
+      "zero_ulp_unlearning": {
+        "n_total_before": 1000,
+        "n_unlearned": 250,
+        "n_retained": 750,
+        "unlearn_time_s": 0.0647,
+        "max_abs_diff": 0.0,
+        "max_ulp_diff": 0,
+        "w_sum_ulp_diff": 0,
+        "forget_reversion_rate": 1.0,
+        "retain_active_rate": 1.0
+      },
+      "gate": {
+        "rule": "zsRE 1k Edit Success>=0.98, Paraphrase Gen>=0.94, Locality Base Retention>=0.98, WikiText PPL<=1.005, and 0-ULP unlearning (ulp==0)",
+        "passed": true
+      },
+      "time_s": 411.38
+    },
+    "3_mquake_cf_3k": {
+      "dataset": {
+        "dataset": "mquake",
+        "url": "https://raw.githubusercontent.com/princeton-nlp/MQuAKE/main/datasets/MQuAKE-CF-3k.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/MQuAKE-CF-3k.json",
+        "from_cache": false,
+        "is_synthetic": false,
+        "n_raw": 3000,
+        "citation": "Zhong et al., MQuAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)",
+        "n_valid": 3000,
+        "n_selected": 500,
+        "hop_counts": {
+          "2": 167,
+          "3": 167,
+          "4": 166
+        },
+        "conflict_free": true
+      },
+      "blind_prompt_only": true,
+      "zero_oracle_hops": true,
+      "n_cases": 500,
+      "n_unique_single_hop_edits": 639,
+      "gate_calibration_val": {
+        "w_crit": 2.0,
+        "soft_width": 0.5,
+        "val_w_q": 3.951396960871739e-06,
+        "val_w_max": 6.093135754170476e-06
+      },
+      "fit_s": 0.0798,
+      "single_hop_efficacy": {
+        "base": 0.00782472613458529,
+        "eb_cme_sidecar": 1.0,
+        "sidecar_trigger_rate": 1.0
+      },
+      "multi_hop": {
+        "base": {
+          "overall_acc": 0.024,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.017964071856287425,
+              "n": 167,
+              "correct": 3
+            },
+            "3_hop": {
+              "acc": 0.011976047904191617,
+              "n": 167,
+              "correct": 2
+            },
+            "4_hop": {
+              "acc": 0.04216867469879518,
+              "n": 166,
+              "correct": 7
+            }
+          }
+        },
+        "eb_cme_sidecar": {
+          "overall_acc": 0.466,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.6526946107784432,
+              "n": 167,
+              "correct": 109
+            },
+            "3_hop": {
+              "acc": 0.39520958083832336,
+              "n": 167,
+              "correct": 66
+            },
+            "4_hop": {
+              "acc": 0.3493975903614458,
+              "n": 166,
+              "correct": 58
+            }
+          }
+        },
+        "bm25_dense_rag": {
+          "overall_acc": 0.05555555555555555,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.13333333333333333,
+              "n": 30,
+              "correct": 4
+            },
+            "3_hop": {
+              "acc": 0.0,
+              "n": 30,
+              "correct": 0
+            },
+            "4_hop": {
+              "acc": 0.03333333333333333,
+              "n": 30,
+              "correct": 1
+            }
+          },
+          "n_eval": 90,
+          "prompt_token_bloat_ratio": 7.31
+        },
+        "gain_over_base": 0.442,
+        "mean_hops_used_sidecar": 2.864,
+        "mean_sidecar_triggers_per_case": 1.916,
+        "base_time_s": 523.08,
+        "sidecar_time_s": 554.8,
+        "traces_sample": [
+          [
+            {
+              "hop": 1,
+              "subquestion": "Who is the performer of Jean-Luc Picard?",
+              "subanswer": "Myl\u00e8ne Farmer",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What language can Myl\u00e8ne Farmer speak, write, or sign?",
+              "subanswer": "French",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 3,
+              "final_answer": "French"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "What is the country of citizenship of Roy Greenslade?",
+              "subanswer": "Montenegro",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What is the capital of Montenegro?",
+              "subanswer": "Podgorica",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 3,
+              "final_answer": "Podgorica"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "Who is Pascal Lissouba?",
+              "subanswer": "Philippines",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "Which country does Philippines belong to?",
+              "subanswer": "Steven Marshall",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "subquestion": "Which continent is Steven Marshall located in?",
+              "subanswer": "Australia",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 4,
+              "final_answer": "Australia"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "Which institution did Giovanni Domenico Cassini attend?",
+              "subanswer": "University of Essex",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "Where is the headquarters of the University of Essex located?",
+              "subanswer": "Ourense",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "subquestion": "Which continent is Ourense located in?",
+              "subanswer": "Europe",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 4,
+              "final_answer": "Europe"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "What is the country of citizenship of Fatima Robinson?",
+              "subanswer": "Japan",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What is the official language of Japan?",
+              "subanswer": "Azerbaijani",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "final_answer": "Azerbaijani"
+            }
+          ]
+        ]
+      },
+      "gate": {
+        "rule": "MQuAKE-CF-3k (N=500 2/3/4-hop, zero-oracle iterative loop) Single-Hop Efficacy>=0.98 AND Multi-Hop Acc>=0.42 (+35 pp vs base, L4)",
+        "passed": true
+      },
+      "time_s": 1185.58
+    },
+    "1_counterfact": {
+      "dataset": {
+        "dataset": "counterfact",
+        "url": "https://rome.baulab.info/data/dsets/counterfact.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/counterfact.json",
+        "from_cache": true,
+        "is_synthetic": false,
+        "n_raw": 21919,
+        "citation": "Meng et al., Locating and Editing Factual Associations in GPT (NeurIPS 2022)",
+        "n_valid": 21919,
+        "n_selected": 10000,
+        "deduplicate_sr": true
+      },
+      "blind_prompt_only": true,
+      "metric_definition": "Meng et al. ROME/MEMIT mean-NLL multi-token scoring: ES=mean(nll(o*)<nll(o_c)), EM=mean(exp(-nll(o*))-exp(-nll(o_c))), PS on paraphrase_prompts, NS=mean(nll(o_c)<nll(o*)) on neighborhood_prompts, S=HM(ES,PS,NS)",
+      "counterfact_2k": {
+        "n_edits": 2000,
+        "n_paraphrase_prompts": 4000,
+        "n_neighborhood_prompts": 6000,
+        "gate_calibration_val": {
+          "w_crit": 2.0,
+          "soft_width": 0.5,
+          "val_w_q": 9.88892736437652e-07,
+          "val_w_max": 9.98197874579887e-07
+        },
+        "base": {
+          "efficacy_score_ES": 0.1265,
+          "efficacy_magnitude_EM": -0.11896637487689567,
+          "paraphrase_score_PS": 0.16,
+          "paraphrase_magnitude_PM": -0.11282859498970522,
+          "neighborhood_specificity_NS": 0.859,
+          "neighborhood_magnitude_NM": 0.1111737257407563,
+          "harmonic_mean_S": 0.19583162344866686
+        },
+        "eb_cme_sidecar": {
+          "efficacy_score_ES": 1.0,
+          "efficacy_magnitude_EM": 0.9943213640992349,
+          "paraphrase_score_PS": 0.95,
+          "paraphrase_magnitude_PM": 0.9268052507749129,
+          "neighborhood_specificity_NS": 0.856,
+          "neighborhood_magnitude_NM": 0.1047307000209542,
+          "harmonic_mean_S": 0.9314294441050702,
+          "neighborhood_false_trigger_rate": 0.030166666666666668,
+          "neighborhood_non_trigger_rate": 0.9698333333333333,
+          "neighborhood_base_decision_retention": 0.997,
+          "paraphrase_trigger_rate": 0.94075
+        },
+        "wikitext_test_ppl": {
+          "base_ppl": 22.54653923757817,
+          "sidecar_ppl": 22.546546797319653,
+          "ppl_ratio": 1.0000003352949827,
+          "false_trigger_rate": 0.0,
+          "n_prefixes": 320
+        },
+        "latency": {
+          "extract_total_s": 21.455,
+          "fit_total_s": 0.3486,
+          "fit_ms_per_edit": 0.1743,
+          "query_total_s": 177.59,
+          "query_ms_per_prompt": 14.799
+        },
+        "zero_ulp_unlearning": {
+          "n_total_before": 2000,
+          "n_unlearned": 500,
+          "n_retained": 1500,
+          "unlearn_time_s": 0.0734,
+          "max_abs_diff": 0.0,
+          "max_ulp_diff": 0,
+          "w_sum_ulp_diff": 0,
+          "forget_reversion_rate": 1.0,
+          "retain_active_rate": 1.0
+        }
+      },
+      "counterfact_10k_scale": {
+        "n_edits": 10000,
+        "n_eval_slice": 1000,
+        "extract_total_s": 91.92,
+        "fit_total_s": 0.395,
+        "fit_ms_per_edit": 0.0395,
+        "gate_calibration_val": {
+          "w_crit": 2.0,
+          "soft_width": 0.5,
+          "val_w_q": 0.0,
+          "val_w_max": 0.0
+        },
+        "base_metrics": {
+          "efficacy_score_ES": 0.138,
+          "efficacy_magnitude_EM": -0.11788256802519569,
+          "paraphrase_score_PS": 0.17,
+          "paraphrase_magnitude_PM": -0.10849809271214009,
+          "neighborhood_specificity_NS": 0.834,
+          "neighborhood_magnitude_NM": 0.10556116501922336,
+          "harmonic_mean_S": 0.2093835880313343
+        },
+        "sidecar_metrics": {
+          "efficacy_score_ES": 0.999,
+          "efficacy_magnitude_EM": 0.9932769887237644,
+          "paraphrase_score_PS": 0.95,
+          "paraphrase_magnitude_PM": 0.9278044161326585,
+          "neighborhood_specificity_NS": 0.82,
+          "neighborhood_magnitude_NM": 0.067963425728674,
+          "harmonic_mean_S": 0.9165497422690531,
+          "neighborhood_non_trigger_rate": 0.89
+        },
+        "wikitext_test_ppl": {
+          "base_ppl": 22.54653923757817,
+          "sidecar_ppl": 23.305663606886206,
+          "ppl_ratio": 1.0336692190898553,
+          "false_trigger_rate": 0.00625,
+          "n_prefixes": 320
+        },
+        "zero_ulp_unlearning": {
+          "n_total_before": 10000,
+          "n_unlearned": 1000,
+          "n_retained": 9000,
+          "unlearn_time_s": 0.076,
+          "max_abs_diff": 0.0,
+          "max_ulp_diff": 0,
+          "w_sum_ulp_diff": 0,
+          "forget_reversion_rate": 0.96875,
+          "retain_active_rate": 1.0
+        }
+      },
+      "baselines": {
+        "bm25_dense_rag": {
+          "n_store": 2000,
+          "n_eval": 200,
+          "top_k": 5,
+          "fit_s": 0.0123,
+          "metrics": {
+            "efficacy_score_ES": 0.985,
+            "efficacy_magnitude_EM": 0.7275771172986565,
+            "paraphrase_score_PS": 0.87,
+            "paraphrase_magnitude_PM": 0.5323190417086848,
+            "neighborhood_specificity_NS": 0.8,
+            "neighborhood_magnitude_NM": 0.23274380113850163,
+            "harmonic_mean_S": 0.8785663939853479
+          },
+          "mean_base_prompt_tokens": 7.79,
+          "mean_rag_prompt_tokens": 70.07,
+          "prompt_token_bloat_ratio": 9.0,
+          "query_ms_per_prompt": 64.09,
+          "context_scaling_profile": {
+            "k_5": {
+              "prompt_tokens": 77,
+              "bloat_ratio_vs_sidecar": 8.56,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_20": {
+              "prompt_tokens": 227,
+              "bloat_ratio_vs_sidecar": 25.22,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_100": {
+              "prompt_tokens": 1057,
+              "bloat_ratio_vs_sidecar": 117.44,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_500": {
+              "prompt_tokens": 5248,
+              "bloat_ratio_vs_sidecar": 583.11,
+              "exceeds_4k_ctx": true,
+              "exceeds_32k_ctx": false
+            },
+            "k_2000": {
+              "prompt_tokens": 21105,
+              "bloat_ratio_vs_sidecar": 2345.0,
+              "exceeds_4k_ctx": true,
+              "exceeds_32k_ctx": false
+            },
+            "full_store_10000_projected": {
+              "prompt_tokens": 105525,
+              "bloat_ratio_vs_sidecar": 11725.0,
+              "exceeds_32k_ctx": true,
+              "exceeds_128k_ctx": false
+            }
+          }
+        },
+        "sequential_lora": {
+          "n_edits": 500,
+          "fit_stats": {
+            "n_edits": 500,
+            "n_grad_steps": 252,
+            "n_trainable_params": 1081344,
+            "final_loss": 4.3342204093933105,
+            "fit_s": 25.729
+          },
+          "metrics": {
+            "efficacy_score_ES": 0.496,
+            "efficacy_magnitude_EM": 0.011520158227565875,
+            "paraphrase_score_PS": 0.45,
+            "paraphrase_magnitude_PM": -0.012941731806190135,
+            "neighborhood_specificity_NS": 0.528,
+            "neighborhood_magnitude_NM": 0.01291457981442877,
+            "harmonic_mean_S": 0.4892136025504782
+          },
+          "early_quarter_ES": 0.392,
+          "late_quarter_ES": 0.584,
+          "sequential_forgetting_drop": 0.19199999999999995,
+          "wikitext_test_ppl": 177.34204287367422,
+          "wikitext_ppl_ratio_vs_base": 7.865599283552102,
+          "same_slice_base": {
+            "efficacy_score_ES": 0.132,
+            "efficacy_magnitude_EM": -0.12759145846177983,
+            "paraphrase_score_PS": 0.132,
+            "paraphrase_magnitude_PM": -0.11245875770246269,
+            "neighborhood_specificity_NS": 0.836,
+            "neighborhood_magnitude_NM": 0.12671015514398504,
+            "harmonic_mean_S": 0.18351219512195122
+          },
+          "same_slice_sidecar": {
+            "efficacy_score_ES": 1.0,
+            "efficacy_magnitude_EM": 0.9942330115039416,
+            "paraphrase_score_PS": 0.946,
+            "paraphrase_magnitude_PM": 0.9278368217804494,
+            "neighborhood_specificity_NS": 0.834,
+            "neighborhood_magnitude_NM": 0.11860835677280823,
+            "harmonic_mean_S": 0.9213410542148508
+          }
+        },
+        "memit_500": {
+          "method": "MEMIT",
+          "n_edits": 500,
+          "fit_stats": {
+            "n_edits": 500,
+            "batch_size": 100,
+            "n_batches": 5,
+            "layers": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "z_opt_s": 53.667,
+            "solve_s": 47.525,
+            "fit_s": 101.363,
+            "ms_per_edit": 202.726
+          },
+          "metrics": {
+            "efficacy_score_ES": 0.996,
+            "efficacy_magnitude_EM": 0.963238171246737,
+            "paraphrase_score_PS": 0.864,
+            "paraphrase_magnitude_PM": 0.2909094265091766,
+            "neighborhood_specificity_NS": 0.804,
+            "neighborhood_magnitude_NM": 0.11863743880805508,
+            "harmonic_mean_S": 0.8810043395880447
+          },
+          "early_quarter_ES": 0.984,
+          "late_quarter_ES": 1.0,
+          "sequential_forgetting_drop": 0.016000000000000014,
+          "wikitext_test_ppl": 22.119006149701704,
+          "wikitext_ppl_ratio_vs_base": 0.9810377511434705,
+          "preserved_activation_drift": {
+            "mean_preserved_drift_ratio": 0.03390898390098804,
+            "max_preserved_drift_ratio": 0.06145065712943331,
+            "per_layer": {
+              "layer_4": 0.020346999916393372,
+              "layer_5": 0.020652826709984126,
+              "layer_6": 0.02309185344749813,
+              "layer_7": 0.044002582301631246,
+              "layer_8": 0.06145065712943331
+            }
+          },
+          "sequential_unlearning": {
+            "n_total_before": 500,
+            "n_unlearned": 100,
+            "n_retained": 400,
+            "exact_zero_ulp_supported": false,
+            "clean_reedit_from_scratch_s": 79.582,
+            "batch_delta_subtraction": {
+              "unlearn_time_s": 0.2753,
+              "max_abs_diff_vs_clean": 12.419768317297972,
+              "max_ulp_diff_vs_clean": 16498255718178460,
+              "forget_reversion_rate": 0.84,
+              "retain_ES": 1.0,
+              "wikitext_ppl_ratio_vs_base": 0.9793071864413613
+            },
+            "reverse_counter_edit": {
+              "unlearn_time_s": 23.24,
+              "max_abs_diff_vs_clean": 22.434797281176532,
+              "max_ulp_diff_vs_clean": 63634022104219039,
+              "forget_reversion_rate": 1.0,
+              "retain_ES": 1.0,
+              "wikitext_ppl_ratio_vs_base": 0.9645987061781937
+            }
+          },
+          "cov_setup_s": 75.897,
+          "cov_n_tokens": 40880,
+          "same_slice_base": {
+            "efficacy_score_ES": 0.132,
+            "efficacy_magnitude_EM": -0.12759145846177983,
+            "paraphrase_score_PS": 0.132,
+            "paraphrase_magnitude_PM": -0.11245875770246269,
+            "neighborhood_specificity_NS": 0.836,
+            "neighborhood_magnitude_NM": 0.12671015514398504,
+            "harmonic_mean_S": 0.18351219512195122
+          },
+          "same_slice_sidecar": {
+            "efficacy_score_ES": 1.0,
+            "efficacy_magnitude_EM": 0.9942330115039416,
+            "paraphrase_score_PS": 0.946,
+            "paraphrase_magnitude_PM": 0.9278368217804494,
+            "neighborhood_specificity_NS": 0.834,
+            "neighborhood_magnitude_NM": 0.11860835677280823,
+            "harmonic_mean_S": 0.9213410542148508
+          }
+        },
+        "memit_2k": {
+          "method": "MEMIT",
+          "n_edits": 2000,
+          "fit_stats": {
+            "n_edits": 2000,
+            "batch_size": 500,
+            "n_batches": 4,
+            "layers": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "z_opt_s": 207.468,
+            "solve_s": 80.135,
+            "fit_s": 287.779,
+            "ms_per_edit": 143.89
+          },
+          "metrics": {
+            "efficacy_score_ES": 0.989,
+            "efficacy_magnitude_EM": 0.8443354315514817,
+            "paraphrase_score_PS": 0.8795,
+            "paraphrase_magnitude_PM": 0.3093474207067501,
+            "neighborhood_specificity_NS": 0.7335,
+            "neighborhood_magnitude_NM": 0.061913658155547925,
+            "harmonic_mean_S": 0.8543458442862291
+          },
+          "early_quarter_ES": 0.97,
+          "late_quarter_ES": 1.0,
+          "sequential_forgetting_drop": 0.030000000000000027,
+          "wikitext_test_ppl": 23.577532766816955,
+          "wikitext_ppl_ratio_vs_base": 1.0457273516957508,
+          "preserved_activation_drift": {
+            "mean_preserved_drift_ratio": 0.07033677943637422,
+            "max_preserved_drift_ratio": 0.12233309758759835,
+            "per_layer": {
+              "layer_4": 0.04530275478918456,
+              "layer_5": 0.04489328790934398,
+              "layer_6": 0.04972405903108454,
+              "layer_7": 0.08943069786465967,
+              "layer_8": 0.12233309758759835
+            }
+          }
+        },
+        "alphaedit_500": {
+          "method": "AlphaEdit",
+          "n_edits": 500,
+          "fit_stats": {
+            "n_edits": 500,
+            "batch_size": 100,
+            "n_batches": 5,
+            "layers": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "z_opt_s": 52.524,
+            "solve_s": 28.729,
+            "fit_s": 81.424,
+            "ms_per_edit": 162.849
+          },
+          "metrics": {
+            "efficacy_score_ES": 1.0,
+            "efficacy_magnitude_EM": 0.9811110376317893,
+            "paraphrase_score_PS": 0.852,
+            "paraphrase_magnitude_PM": 0.30118547342490837,
+            "neighborhood_specificity_NS": 0.818,
+            "neighborhood_magnitude_NM": 0.12395883536698604,
+            "harmonic_mean_S": 0.8833394734796378
+          },
+          "early_quarter_ES": 1.0,
+          "late_quarter_ES": 1.0,
+          "sequential_forgetting_drop": 0.0,
+          "wikitext_test_ppl": 21.723182978971696,
+          "wikitext_ppl_ratio_vs_base": 0.9634819228826839,
+          "preserved_activation_drift": {
+            "mean_preserved_drift_ratio": 0.046018512476554946,
+            "max_preserved_drift_ratio": 0.08877210298474324,
+            "per_layer": {
+              "layer_4": 0.023096296299132166,
+              "layer_5": 0.024432567499792283,
+              "layer_6": 0.031058790029634756,
+              "layer_7": 0.06273280556947229,
+              "layer_8": 0.08877210298474324
+            }
+          },
+          "null_space_stats": {
+            "layer_4": {
+              "d_in": 18944,
+              "r_null": 7676,
+              "n_exact_zero": 3,
+              "null_frac": 0.4052,
+              "c0_energy_in_null": 0.006700265470397406,
+              "eigh_device": "cpu"
+            },
+            "layer_5": {
+              "d_in": 18944,
+              "r_null": 8439,
+              "n_exact_zero": 0,
+              "null_frac": 0.4455,
+              "c0_energy_in_null": 0.0072502863924624635,
+              "eigh_device": "cpu"
+            },
+            "layer_6": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.0074691114424903175,
+              "eigh_device": "cpu"
+            },
+            "layer_7": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.012260298119541298,
+              "eigh_device": "cpu"
+            },
+            "layer_8": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.01565404461918745,
+              "eigh_device": "cpu"
+            },
+            "svd_s": 607.125,
+            "eigh_devices": {
+              "layer_4": "cpu",
+              "layer_5": "cpu",
+              "layer_6": "cpu",
+              "layer_7": "cpu",
+              "layer_8": "cpu"
+            }
+          },
+          "sequential_unlearning": {
+            "n_total_before": 500,
+            "n_unlearned": 100,
+            "n_retained": 400,
+            "exact_zero_ulp_supported": false,
+            "clean_reedit_from_scratch_s": 64.518,
+            "batch_delta_subtraction": {
+              "unlearn_time_s": 0.2873,
+              "max_abs_diff_vs_clean": 17.26567843517019,
+              "max_ulp_diff_vs_clean": 26231242600059714,
+              "forget_reversion_rate": 0.85,
+              "retain_ES": 1.0,
+              "wikitext_ppl_ratio_vs_base": 0.9769937879801731
+            },
+            "reverse_counter_edit": {
+              "unlearn_time_s": 22.614,
+              "max_abs_diff_vs_clean": 20.839365156871352,
+              "max_ulp_diff_vs_clean": 52642439453671838,
+              "forget_reversion_rate": 1.0,
+              "retain_ES": 1.0,
+              "wikitext_ppl_ratio_vs_base": 0.9908662781688757
+            }
+          },
+          "cov_setup_s": 75.897,
+          "cov_n_tokens": 40880,
+          "same_slice_base": {
+            "efficacy_score_ES": 0.132,
+            "efficacy_magnitude_EM": -0.12759145846177983,
+            "paraphrase_score_PS": 0.132,
+            "paraphrase_magnitude_PM": -0.11245875770246269,
+            "neighborhood_specificity_NS": 0.836,
+            "neighborhood_magnitude_NM": 0.12671015514398504,
+            "harmonic_mean_S": 0.18351219512195122
+          },
+          "same_slice_sidecar": {
+            "efficacy_score_ES": 1.0,
+            "efficacy_magnitude_EM": 0.9942330115039416,
+            "paraphrase_score_PS": 0.946,
+            "paraphrase_magnitude_PM": 0.9278368217804494,
+            "neighborhood_specificity_NS": 0.834,
+            "neighborhood_magnitude_NM": 0.11860835677280823,
+            "harmonic_mean_S": 0.9213410542148508
+          }
+        },
+        "alphaedit_2k": {
+          "method": "AlphaEdit",
+          "n_edits": 2000,
+          "fit_stats": {
+            "n_edits": 2000,
+            "batch_size": 500,
+            "n_batches": 4,
+            "layers": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "z_opt_s": 202.704,
+            "solve_s": 65.16,
+            "fit_s": 268.039,
+            "ms_per_edit": 134.02
+          },
+          "metrics": {
+            "efficacy_score_ES": 0.998,
+            "efficacy_magnitude_EM": 0.9454450056898561,
+            "paraphrase_score_PS": 0.87,
+            "paraphrase_magnitude_PM": 0.3241456639356549,
+            "neighborhood_specificity_NS": 0.7925,
+            "neighborhood_magnitude_NM": 0.0862721268082673,
+            "harmonic_mean_S": 0.8789254039554638
+          },
+          "early_quarter_ES": 0.994,
+          "late_quarter_ES": 1.0,
+          "sequential_forgetting_drop": 0.006000000000000005,
+          "wikitext_test_ppl": 22.871317934959297,
+          "wikitext_ppl_ratio_vs_base": 1.014404813703729,
+          "preserved_activation_drift": {
+            "mean_preserved_drift_ratio": 0.10393757494933886,
+            "max_preserved_drift_ratio": 0.20153173079993963,
+            "per_layer": {
+              "layer_4": 0.050239008490446276,
+              "layer_5": 0.05079670352099421,
+              "layer_6": 0.07137102228947717,
+              "layer_7": 0.14574940964583702,
+              "layer_8": 0.20153173079993963
+            }
+          },
+          "null_space_stats": {
+            "layer_4": {
+              "d_in": 18944,
+              "r_null": 7676,
+              "n_exact_zero": 3,
+              "null_frac": 0.4052,
+              "c0_energy_in_null": 0.006700265470397406,
+              "eigh_device": "cpu"
+            },
+            "layer_5": {
+              "d_in": 18944,
+              "r_null": 8439,
+              "n_exact_zero": 0,
+              "null_frac": 0.4455,
+              "c0_energy_in_null": 0.0072502863924624635,
+              "eigh_device": "cpu"
+            },
+            "layer_6": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.0074691114424903175,
+              "eigh_device": "cpu"
+            },
+            "layer_7": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.012260298119541298,
+              "eigh_device": "cpu"
+            },
+            "layer_8": {
+              "d_in": 18944,
+              "r_null": 4736,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.01565404461918745,
+              "eigh_device": "cpu"
+            },
+            "svd_s": 607.125,
+            "eigh_devices": {
+              "layer_4": "cpu",
+              "layer_5": "cpu",
+              "layer_6": "cpu",
+              "layer_7": "cpu",
+              "layer_8": "cpu"
+            }
+          }
+        }
+      },
+      "gate": {
+        "rule": "CounterFact 2k ES>=0.98, PS>=0.88, NS_ret>=0.96, S>=0.88, WikiText PPL<=1.005, 0-ULP 500-edit unlearning (ulp==0, diff==0.0), and (when enabled) 10k scale ES>=0.98, PS>=0.88, PPL<=1.005 + 0-ULP",
+        "passed": false
+      },
+      "time_s": 2523.13
+    }
+  },
+  "errors": {},
+  "tracebacks": {},
+  "verdict": {
+    "gates": {
+      "1_counterfact": false,
+      "2_zsre": true,
+      "3_mquake_cf_3k": true
+    },
+    "overall": "KILL",
+    "failed": [
+      "1_counterfact"
+    ],
+    "missing": [],
+    "time_capped": false,
+    "has_errors": false,
+    "hygiene_ok": true
+  }
+}

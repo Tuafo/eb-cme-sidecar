@@ -1,0 +1,207 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ben~Allal et~al.(2025)Ben~Allal, Lozhkov, Bakouch,
+  Mart{\'i}n~Bl{\'a}zquez, Penedo, Tunstall, Marafioti, Kydl{\'i}{\v{c}}ek,
+  Piqueres~Lajar{\'i}n, Srivastav, et~al.]{allal2025smollm2}
+Loubna Ben~Allal, Anton Lozhkov, Elie Bakouch, Gabriel Mart{\'i}n~Bl{\'a}zquez,
+  Guilherme Penedo, Lewis Tunstall, Andr{\'e}s Marafioti, Hynek
+  Kydl{\'i}{\v{c}}ek, Agust{\'i}n Piqueres~Lajar{\'i}n, Vaibhav Srivastav,
+  et~al.
+\newblock {SmolLM2}: When smol goes big -- data-centric training of a small
+  language model.
+\newblock \emph{arXiv preprint arXiv:2502.02737}, 2025.
+
+\bibitem[Bourtoule et~al.(2021)Bourtoule, Chandrasekaran, Choquette-Choo, Jia,
+  Travers, Zhang, Lie, and Papernot]{bourtoule2021machine}
+Lucas Bourtoule, Varun Chandrasekaran, Christopher~A. Choquette-Choo, Hengrui
+  Jia, Adelin Travers, Baiwu Zhang, David Lie, and Nicolas Papernot.
+\newblock Machine unlearning.
+\newblock In \emph{IEEE Symposium on Security and Privacy (S\&P)}, pages
+  141--159, 2021.
+
+\bibitem[Charikar(2002)]{charikar2002similarity}
+Moses~S. Charikar.
+\newblock Similarity estimation techniques from rounding algorithms.
+\newblock In \emph{Proceedings of the 34th Annual ACM Symposium on Theory of
+  Computing (STOC)}, pages 380--388, 2002.
+
+\bibitem[Csisz{\'a}r(1975)]{csiszar1975idivergence}
+Imre Csisz{\'a}r.
+\newblock {I}-divergence geometry of probability distributions and minimization
+  problems.
+\newblock \emph{The Annals of Probability}, 3\penalty0 (1):\penalty0 146--158,
+  1975.
+
+\bibitem[Fang et~al.(2025)Fang, Jiang, Wang, Ma, Shi, Wang, He, and
+  Chua]{fang2025alphaedit}
+Junfeng Fang, Houcheng Jiang, Kun Wang, Yunshan Ma, Jie Shi, Xiang Wang,
+  Xiangnan He, and Tat-Seng Chua.
+\newblock {AlphaEdit}: Null-space constrained knowledge editing for language
+  models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian,
+  Al-Dahle, Letman, Mathur, Schelten, Vaughan, et~al.]{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek
+  Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex
+  Vaughan, et~al.
+\newblock The {Llama 3} herd of models.
+\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+
+\bibitem[Gu et~al.(2024)Gu, Xu, Ma, Lu, Ling, Chang, and Peng]{gu2024model}
+Jia-Chen Gu, Hao-Xiang Xu, Jun-Yu Ma, Pan Lu, Zhen-Hua Ling, Kai-Wei Chang, and
+  Nanyun Peng.
+\newblock Model editing harms general abilities of large language models:
+  Regularization to the rescue.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, 2024.
+
+\bibitem[Gupta et~al.(2024)Gupta, Rao, and Anumanchipalli]{gupta2024model}
+Akshat Gupta, Anurag Rao, and Gopala Anumanchipalli.
+\newblock Model editing at scale leads to gradual and catastrophic forgetting.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 15202--15232, 2024.
+
+\bibitem[Hartvigsen et~al.(2023)Hartvigsen, Sankaranarayanan, Palangi, Kim, and
+  Ghassemi]{hartvigsen2023aging}
+Thomas Hartvigsen, Swami Sankaranarayanan, Hamid Palangi, Yoon Kim, and Marzyeh
+  Ghassemi.
+\newblock Aging with {GRACE}: Lifelong model editing with discrete key-value
+  adaptors.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, 2023.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Khandelwal et~al.(2020)Khandelwal, Levy, Jurafsky, Zettlemoyer, and
+  Lewis]{khandelwal2020generalization}
+Urvashi Khandelwal, Omer Levy, Dan Jurafsky, Luke Zettlemoyer, and Mike Lewis.
+\newblock Generalization through memorization: Nearest neighbor language
+  models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem[Landauer(1961)]{landauer1961irreversibility}
+Rolf Landauer.
+\newblock Irreversibility and heat generation in the computing process.
+\newblock \emph{IBM Journal of Research and Development}, 5\penalty0
+  (3):\penalty0 183--191, 1961.
+
+\bibitem[Levy et~al.(2017)Levy, Seo, Choi, and Zettlemoyer]{levy2017zero}
+Omer Levy, Minjoon Seo, Eunsol Choi, and Luke Zettlemoyer.
+\newblock Zero-shot relation extraction via reading comprehension.
+\newblock In \emph{Proceedings of the 21st Conference on Computational Natural
+  Language Learning (CoNLL)}, pages 333--342, 2017.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and
+  Kiela]{lewis2020retrieval}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~33, pages 9459--9474, 2020.
+
+\bibitem[Meng et~al.(2022)Meng, Bau, Andonian, and Belinkov]{meng2022locating}
+Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov.
+\newblock Locating and editing factual associations in {GPT}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, pages 17359--17372, 2022.
+
+\bibitem[Meng et~al.(2023)Meng, Sharma, Andonian, Belinkov, and
+  Bau]{meng2023mass}
+Kevin Meng, Arnab~Sen Sharma, Alex Andonian, Yonatan Belinkov, and David Bau.
+\newblock Mass-editing memory in a transformer.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Merity et~al.(2017)Merity, Xiong, Bradbury, and
+  Socher]{merity2017pointer}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock Pointer sentinel mixture models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Mitchell et~al.(2022{\natexlab{a}})Mitchell, Lin, Bosselut, Finn, and
+  Manning]{mitchell2022fast}
+Eric Mitchell, Charles Lin, Antoine Bosselut, Chelsea Finn, and Christopher~D.
+  Manning.
+\newblock Fast model editing at scale.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022{\natexlab{a}}.
+
+\bibitem[Mitchell et~al.(2022{\natexlab{b}})Mitchell, Lin, Bosselut, Manning,
+  and Finn]{mitchell2022memory}
+Eric Mitchell, Charles Lin, Antoine Bosselut, Christopher~D. Manning, and
+  Chelsea Finn.
+\newblock Memory-based model editing at scale.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, pages
+  15817--15831, 2022{\natexlab{b}}.
+
+\bibitem[{Qwen Team} et~al.(2024){Qwen Team}, Yang, Yang, Zhang, Hui, Zheng,
+  Yu, Li, Liu, Huang, Wei, Lin, Yang, Tu, Zhang, Yang, Yang, Zhou, Lin,
+  et~al.]{qwen2024qwen25}
+{Qwen Team}, An~Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
+  Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang,
+  Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang
+  Lin, et~al.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Rahimi and Recht(2007)]{rahimi2007random}
+Ali Rahimi and Benjamin Recht.
+\newblock Random features for large-scale kernel machines.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~20, 2007.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009probabilistic}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 3\penalty0
+  (4):\penalty0 333--389, 2009.
+
+\bibitem[Shafer and Vovk(2008)]{shafer2008tutorial}
+Glenn Shafer and Vladimir Vovk.
+\newblock A tutorial on conformal prediction.
+\newblock \emph{Journal of Machine Learning Research}, 9:\penalty0 371--421,
+  2008.
+
+\bibitem[Sherman and Morrison(1950)]{sherman1950adjustment}
+Jack Sherman and Winifred~J. Morrison.
+\newblock Adjustment of an inverse matrix corresponding to a change in one
+  element of a given matrix.
+\newblock \emph{The Annals of Mathematical Statistics}, 21\penalty0
+  (1):\penalty0 124--127, 1950.
+
+\bibitem[Wang et~al.(2024)Wang, Li, Zhang, Xu, Yao, Jiang, Xie, Huang, and
+  Chen]{wang2024wise}
+Peng Wang, Zexi Li, Ningyu Zhang, Ziwen Xu, Yunzhi Yao, Yong Jiang, Pengjun
+  Xie, Fei Huang, and Huajun Chen.
+\newblock {WISE}: Rethinking the knowledge memory for lifelong model editing of
+  large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~37, 2024.
+
+\bibitem[Zhong et~al.(2023)Zhong, Wu, Manning, Potts, and
+  Chen]{zhong2023mquake}
+Zexuan Zhong, Zhengxuan Wu, Christopher~D. Manning, Christopher Potts, and
+  Danqi Chen.
+\newblock {MQuAKE}: Assessing knowledge editing in language models via
+  multi-hop questions.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 15686--15702, 2023.
+
+\end{thebibliography}

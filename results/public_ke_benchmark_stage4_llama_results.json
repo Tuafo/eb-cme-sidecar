@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "suite": "public_ke_benchmark_stage4",
+    "mode": "l4",
+    "device": "cuda",
+    "model_requested": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "seed": 0,
+    "max_minutes": 60.0,
+    "blind_prompt_only": true,
+    "zero_oracle_hops": true,
+    "is_synthetic": false,
+    "torch": "2.14.1+cu130",
+    "time_capped": false,
+    "flags": {
+      "run_memit": false,
+      "run_alphaedit": true,
+      "run_lora": false,
+      "run_scale_10k": false,
+      "weight_edit_2k": false,
+      "resume": true
+    },
+    "cfg": {
+      "T": 512,
+      "n_train_docs": 64,
+      "n_val_docs": 6,
+      "n_test_docs": 10,
+      "n_pub_anchors": 512,
+      "n_val_prefixes": 256,
+      "n_test_prefixes": 384,
+      "r_ent": 256,
+      "d_mid": 64,
+      "d_sig": 64,
+      "n_trees": 20,
+      "batch_size": 16,
+      "cf_n": 2000,
+      "cf_batch": 500,
+      "cf_nb_per_edit": 3,
+      "cf_unlearn_n": 500,
+      "cf_scale_n": 10000,
+      "cf_scale_eval_n": 1000,
+      "cf_scale_unlearn_n": 1000,
+      "lora_n": 500,
+      "lora_batch": 8,
+      "lora_steps": 4,
+      "we_n": 500,
+      "we_batch": 100,
+      "we_cov_tokens": 40960,
+      "we_2k_n": 2000,
+      "we_2k_batch": 500,
+      "we_grad_steps": 20,
+      "rag_eval_n": 200,
+      "rag_top_k": 5,
+      "zsre_n": 1000,
+      "zsre_unlearn_n": 250,
+      "zsre_rag_n": 200,
+      "mquake_n": 500,
+      "mquake_rag_n": 90,
+      "max_minutes": 60
+    },
+    "model_loaded": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "vocab_size": 128256,
+    "hidden_dim": 4096,
+    "n_public_1token_concepts": 512,
+    "unified_operating_point": {
+      "cos_e_min": 0.84,
+      "ent_margin": 0.08,
+      "cos_r_min": 0.16,
+      "cos_r_hi": 0.34,
+      "gamma_e": 16.0,
+      "gamma_a": 6.5,
+      "w_yoneda": 0.5,
+      "active_clause_relation": true
+    },
+    "setup_s": 79.09,
+    "elapsed_s": 2715.23,
+    "peak_vram_gb": 17.753
+  },
+  "results": {
+    "1_counterfact": {
+      "dataset": {
+        "dataset": "counterfact",
+        "url": "https://rome.baulab.info/data/dsets/counterfact.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/counterfact.json",
+        "from_cache": true,
+        "is_synthetic": false,
+        "n_raw": 21919,
+        "citation": "Meng et al., Locating and Editing Factual Associations in GPT (NeurIPS 2022)",
+        "n_valid": 21919,
+        "n_selected": 2000,
+        "deduplicate_sr": true
+      },
+      "blind_prompt_only": true,
+      "metric_definition": "Meng et al. ROME/MEMIT mean-NLL multi-token scoring: ES=mean(nll(o*)<nll(o_c)), EM=mean(exp(-nll(o*))-exp(-nll(o_c))), PS on paraphrase_prompts, NS=mean(nll(o_c)<nll(o*)) on neighborhood_prompts, S=HM(ES,PS,NS)",
+      "counterfact_2k": {
+        "n_edits": 2000,
+        "n_paraphrase_prompts": 4000,
+        "n_neighborhood_prompts": 6000,
+        "gate_calibration_val": {
+          "w_crit": 2.0,
+          "soft_width": 0.5,
+          "val_w_q": 1.2030831264553399e-06,
+          "val_w_max": 1.2030831264553399e-06
+        },
+        "base": {
+          "efficacy_score_ES": 0.0795,
+          "efficacy_magnitude_EM": -0.149824698408439,
+          "paraphrase_score_PS": 0.09725,
+          "paraphrase_magnitude_PM": -0.13075656245677167,
+          "neighborhood_specificity_NS": 0.885,
+          "neighborhood_magnitude_NM": 0.1408544116332763,
+          "harmonic_mean_S": 0.1250451402294019
+        },
+        "eb_cme_sidecar": {
+          "efficacy_score_ES": 1.0,
+          "efficacy_magnitude_EM": 0.9941385731413619,
+          "paraphrase_score_PS": 0.948,
+          "paraphrase_magnitude_PM": 0.9286956243911748,
+          "neighborhood_specificity_NS": 0.8826666666666667,
+          "neighborhood_magnitude_NM": 0.1346322792542982,
+          "harmonic_mean_S": 0.9410929652260148,
+          "neighborhood_false_trigger_rate": 0.029,
+          "neighborhood_non_trigger_rate": 0.971,
+          "neighborhood_base_decision_retention": 0.9976666666666667,
+          "paraphrase_trigger_rate": 0.94125
+        },
+        "wikitext_test_ppl": {
+          "base_ppl": 19.758411625349737,
+          "sidecar_ppl": 19.758419172549385,
+          "ppl_ratio": 1.0000003819740064,
+          "false_trigger_rate": 0.0,
+          "n_prefixes": 320
+        },
+        "latency": {
+          "extract_total_s": 22.032,
+          "fit_total_s": 0.3199,
+          "fit_ms_per_edit": 0.1599,
+          "query_total_s": 180.952,
+          "query_ms_per_prompt": 15.079
+        },
+        "zero_ulp_unlearning": {
+          "n_total_before": 2000,
+          "n_unlearned": 500,
+          "n_retained": 1500,
+          "unlearn_time_s": 0.0656,
+          "max_abs_diff": 0.0,
+          "max_ulp_diff": 0,
+          "w_sum_ulp_diff": 0,
+          "forget_reversion_rate": 1.0,
+          "retain_active_rate": 1.0
+        }
+      },
+      "counterfact_10k_scale": {},
+      "baselines": {
+        "bm25_dense_rag": {
+          "n_store": 2000,
+          "n_eval": 200,
+          "top_k": 5,
+          "fit_s": 0.0134,
+          "metrics": {
+            "efficacy_score_ES": 0.84,
+            "efficacy_magnitude_EM": 0.2723566843019593,
+            "paraphrase_score_PS": 0.73,
+            "paraphrase_magnitude_PM": 0.16066658702652797,
+            "neighborhood_specificity_NS": 0.84,
+            "neighborhood_magnitude_NM": 0.16373740153645308,
+            "harmonic_mean_S": 0.7998260869565218
+          },
+          "mean_base_prompt_tokens": 7.72,
+          "mean_rag_prompt_tokens": 69.34,
+          "prompt_token_bloat_ratio": 8.98,
+          "query_ms_per_prompt": 66.49,
+          "context_scaling_profile": {
+            "k_5": {
+              "prompt_tokens": 75,
+              "bloat_ratio_vs_sidecar": 9.38,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_20": {
+              "prompt_tokens": 221,
+              "bloat_ratio_vs_sidecar": 27.62,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_100": {
+              "prompt_tokens": 1050,
+              "bloat_ratio_vs_sidecar": 131.25,
+              "exceeds_4k_ctx": false,
+              "exceeds_32k_ctx": false
+            },
+            "k_500": {
+              "prompt_tokens": 5220,
+              "bloat_ratio_vs_sidecar": 652.5,
+              "exceeds_4k_ctx": true,
+              "exceeds_32k_ctx": false
+            },
+            "k_2000": {
+              "prompt_tokens": 21000,
+              "bloat_ratio_vs_sidecar": 2625.0,
+              "exceeds_4k_ctx": true,
+              "exceeds_32k_ctx": false
+            },
+            "full_store_10000_projected": {
+              "prompt_tokens": 104974,
+              "bloat_ratio_vs_sidecar": 13121.75,
+              "exceeds_32k_ctx": true,
+              "exceeds_128k_ctx": false
+            }
+          }
+        },
+        "alphaedit_500": {
+          "method": "AlphaEdit",
+          "n_edits": 500,
+          "fit_stats": {
+            "n_edits": 500,
+            "batch_size": 100,
+            "n_batches": 5,
+            "layers": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "z_opt_s": 56.491,
+            "solve_s": 22.765,
+            "fit_s": 79.409,
+            "ms_per_edit": 158.819
+          },
+          "metrics": {
+            "efficacy_score_ES": 0.998,
+            "efficacy_magnitude_EM": 0.9879718674830392,
+            "paraphrase_score_PS": 0.874,
+            "paraphrase_magnitude_PM": 0.38084142958648454,
+            "neighborhood_specificity_NS": 0.846,
+            "neighborhood_magnitude_NM": 0.13664370701288917,
+            "harmonic_mean_S": 0.9013876327177435
+          },
+          "early_quarter_ES": 1.0,
+          "late_quarter_ES": 1.0,
+          "sequential_forgetting_drop": 0.0,
+          "wikitext_test_ppl": 20.141328035036974,
+          "wikitext_ppl_ratio_vs_base": 1.019379918636575,
+          "preserved_activation_drift": {
+            "mean_preserved_drift_ratio": 0.08698876239697914,
+            "max_preserved_drift_ratio": 0.14082509543687194,
+            "per_layer": {
+              "layer_4": 0.05794280969706519,
+              "layer_5": 0.05999705366603578,
+              "layer_6": 0.07425190977530499,
+              "layer_7": 0.10192694340961786,
+              "layer_8": 0.14082509543687194
+            }
+          },
+          "null_space_stats": {
+            "layer_4": {
+              "d_in": 14336,
+              "r_null": 3584,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.017532900841346413,
+              "eigh_device": "cpu"
+            },
+            "layer_5": {
+              "d_in": 14336,
+              "r_null": 3584,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.017730707958651462,
+              "eigh_device": "cpu"
+            },
+            "layer_6": {
+              "d_in": 14336,
+              "r_null": 3584,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.018432011458728352,
+              "eigh_device": "cpu"
+            },
+            "layer_7": {
+              "d_in": 14336,
+              "r_null": 3584,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.020723692315229754,
+              "eigh_device": "cpu"
+            },
+            "layer_8": {
+              "d_in": 14336,
+              "r_null": 3584,
+              "n_exact_zero": 0,
+              "null_frac": 0.25,
+              "c0_energy_in_null": 0.0205088842019161,
+              "eigh_device": "cpu"
+            },
+            "svd_s": 283.411,
+            "eigh_devices": {
+              "layer_4": "cpu",
+              "layer_5": "cpu",
+              "layer_6": "cpu",
+              "layer_7": "cpu",
+              "layer_8": "cpu"
+            }
+          },
+          "sequential_unlearning": {
+            "n_total_before": 500,
+            "n_unlearned": 100,
+            "n_retained": 400,
+            "exact_zero_ulp_supported": false,
+            "clean_reedit_from_scratch_s": 62.451,
+            "batch_delta_subtraction": {
+              "unlearn_time_s": 0.2436,
+              "max_abs_diff_vs_clean": 14.382243265426135,
+              "max_ulp_diff_vs_clean": 23811405848989766,
+              "forget_reversion_rate": 0.88,
+              "retain_ES": 0.9975,
+              "wikitext_ppl_ratio_vs_base": 1.008845206749924
+            },
+            "reverse_counter_edit": {
+              "unlearn_time_s": 18.39,
+              "max_abs_diff_vs_clean": 16.732162818248383,
+              "max_ulp_diff_vs_clean": 49151897955957901,
+              "forget_reversion_rate": 1.0,
+              "retain_ES": 0.9975,
+              "wikitext_ppl_ratio_vs_base": 0.9915187785128619
+            }
+          },
+          "cov_setup_s": 49.986,
+          "cov_n_tokens": 40880,
+          "same_slice_base": {
+            "efficacy_score_ES": 0.084,
+            "efficacy_magnitude_EM": -0.15580009854461327,
+            "paraphrase_score_PS": 0.094,
+            "paraphrase_magnitude_PM": -0.13536626898578824,
+            "neighborhood_specificity_NS": 0.882,
+            "neighborhood_magnitude_NM": 0.15264655656565979,
+            "harmonic_mean_S": 0.12670606214977076
+          },
+          "same_slice_sidecar": {
+            "efficacy_score_ES": 1.0,
+            "efficacy_magnitude_EM": 0.9940919893502345,
+            "paraphrase_score_PS": 0.954,
+            "paraphrase_magnitude_PM": 0.9383432689883372,
+            "neighborhood_specificity_NS": 0.88,
+            "neighborhood_magnitude_NM": 0.14585845654479865,
+            "harmonic_mean_S": 0.9420389598731259
+          }
+        }
+      },
+      "gate": {
+        "rule": "CounterFact 2k ES>=0.98, PS>=0.88, NS_ret>=0.96, S>=0.88, WikiText PPL<=1.005, 0-ULP 500-edit unlearning (ulp==0, diff==0.0), and (when enabled) 10k scale ES>=0.98, PS>=0.88, PPL<=1.005 + 0-ULP",
+        "passed": true
+      },
+      "time_s": 844.36
+    },
+    "2_zsre": {
+      "dataset": {
+        "dataset": "zsre",
+        "url": "https://rome.baulab.info/data/dsets/zsre_mend_eval.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/zsre_mend_eval.json",
+        "from_cache": true,
+        "is_synthetic": false,
+        "n_raw": 19086,
+        "citation": "Levy et al. (2017) / Mitchell et al. MEND (ICLR 2022) zsRE eval split",
+        "n_valid": 19009,
+        "n_selected": 1000,
+        "deduplicate_subject": true
+      },
+      "blind_prompt_only": true,
+      "n_edits": 1000,
+      "gate_calibration_val": {
+        "w_crit": 2.0,
+        "soft_width": 0.5,
+        "val_w_q": 7.584037893837421e-07,
+        "val_w_max": 8.709092953473885e-07
+      },
+      "fit_s": 0.0886,
+      "extract_s": 12.404,
+      "query_s": 102.641,
+      "base": {
+        "edit_success_acc": 0.03,
+        "paraphrase_generalization_acc": 0.03,
+        "locality_base_retention_acc": 1.0,
+        "locality_gold_acc": 0.213
+      },
+      "eb_cme_sidecar": {
+        "edit_success_acc": 1.0,
+        "paraphrase_generalization_acc": 0.987,
+        "locality_base_retention_acc": 1.0,
+        "locality_gold_acc": 0.213,
+        "locality_false_trigger_rate": 0.0,
+        "src_trigger_rate": 1.0,
+        "rephrase_trigger_rate": 0.987,
+        "mcdst_max_norm_err": 3.6637359812630166e-15
+      },
+      "bm25_dense_rag": {
+        "n_eval": 200,
+        "edit_success_acc": 0.935,
+        "paraphrase_generalization_acc": 0.885,
+        "locality_base_retention_acc": 0.115,
+        "prompt_token_bloat_ratio": 6.96
+      },
+      "wikitext_test_ppl": {
+        "base_ppl": 19.758411625349737,
+        "sidecar_ppl": 19.758419172549385,
+        "ppl_ratio": 1.0000003819740064,
+        "false_trigger_rate": 0.0,
+        "n_prefixes": 320
+      },
+      "zero_ulp_unlearning": {
+        "n_total_before": 1000,
+        "n_unlearned": 250,
+        "n_retained": 750,
+        "unlearn_time_s": 0.0649,
+        "max_abs_diff": 0.0,
+        "max_ulp_diff": 0,
+        "w_sum_ulp_diff": 0,
+        "forget_reversion_rate": 1.0,
+        "retain_active_rate": 1.0
+      },
+      "gate": {
+        "rule": "zsRE 1k Edit Success>=0.98, Paraphrase Gen>=0.94, Locality Base Retention>=0.98, WikiText PPL<=1.005, and 0-ULP unlearning (ulp==0)",
+        "passed": true
+      },
+      "time_s": 418.54
+    },
+    "3_mquake_cf_3k": {
+      "dataset": {
+        "dataset": "mquake",
+        "url": "https://raw.githubusercontent.com/princeton-nlp/MQuAKE/main/datasets/MQuAKE-CF-3k.json",
+        "cache_path": "/root/.cache/eb_cme_public_ke/MQuAKE-CF-3k.json",
+        "from_cache": true,
+        "is_synthetic": false,
+        "n_raw": 3000,
+        "citation": "Zhong et al., MQuAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)",
+        "n_valid": 3000,
+        "n_selected": 500,
+        "hop_counts": {
+          "2": 167,
+          "3": 167,
+          "4": 166
+        },
+        "conflict_free": true
+      },
+      "blind_prompt_only": true,
+      "zero_oracle_hops": true,
+      "n_cases": 500,
+      "n_unique_single_hop_edits": 639,
+      "gate_calibration_val": {
+        "w_crit": 2.0,
+        "soft_width": 0.5,
+        "val_w_q": 3.6641176086216164e-06,
+        "val_w_max": 3.922148887003374e-06
+      },
+      "fit_s": 0.0773,
+      "single_hop_efficacy": {
+        "base": 0.00782472613458529,
+        "eb_cme_sidecar": 1.0,
+        "sidecar_trigger_rate": 1.0
+      },
+      "multi_hop": {
+        "base": {
+          "overall_acc": 0.01,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.011976047904191617,
+              "n": 167,
+              "correct": 2
+            },
+            "3_hop": {
+              "acc": 0.005988023952095809,
+              "n": 167,
+              "correct": 1
+            },
+            "4_hop": {
+              "acc": 0.012048192771084338,
+              "n": 166,
+              "correct": 2
+            }
+          }
+        },
+        "eb_cme_sidecar": {
+          "overall_acc": 0.416,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.6107784431137725,
+              "n": 167,
+              "correct": 102
+            },
+            "3_hop": {
+              "acc": 0.32934131736526945,
+              "n": 167,
+              "correct": 55
+            },
+            "4_hop": {
+              "acc": 0.3072289156626506,
+              "n": 166,
+              "correct": 51
+            }
+          }
+        },
+        "bm25_dense_rag": {
+          "overall_acc": 0.06666666666666667,
+          "by_hop": {
+            "2_hop": {
+              "acc": 0.13333333333333333,
+              "n": 30,
+              "correct": 4
+            },
+            "3_hop": {
+              "acc": 0.03333333333333333,
+              "n": 30,
+              "correct": 1
+            },
+            "4_hop": {
+              "acc": 0.03333333333333333,
+              "n": 30,
+              "correct": 1
+            }
+          },
+          "n_eval": 90,
+          "prompt_token_bloat_ratio": 7.31
+        },
+        "gain_over_base": 0.40599999999999997,
+        "mean_hops_used_sidecar": 3.056,
+        "mean_sidecar_triggers_per_case": 1.874,
+        "base_time_s": 611.86,
+        "sidecar_time_s": 649.4,
+        "traces_sample": [
+          [
+            {
+              "hop": 1,
+              "subquestion": "Who is the performer of Jean-Luc Picard?",
+              "subanswer": "Myl\u00e8ne Farmer",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What language does Myl\u00e8ne Farmer speak, write, or sign?",
+              "subanswer": "French",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 3,
+              "final_answer": "French"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "What is the country of citizenship of Roy Greenslade?",
+              "subanswer": "Montenegro",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What is the capital of Montenegro?",
+              "subanswer": "Podgorica",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 3,
+              "final_answer": "Podgorica"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "Who is Pascal Lissouba?",
+              "subanswer": "Philippines",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "Which continent is the Philippines located in?",
+              "subanswer": "Steven Marshall",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "subquestion": "Which continent is Steven Marshall located in?",
+              "subanswer": "Australia",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 4,
+              "final_answer": "Australia"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "Which institution was Giovanni Domenico Cassini educated at?",
+              "subanswer": "University of Essex",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "Which city is the headquarters of University of Essex located in?",
+              "subanswer": "Ourense",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "subquestion": "Which country is Ourense located in?",
+              "subanswer": "Spain",
+              "sidecar_triggered": false
+            },
+            {
+              "hop": 4,
+              "final_answer": "Spain"
+            }
+          ],
+          [
+            {
+              "hop": 1,
+              "subquestion": "What is the country of citizenship of Fatima Robinson?",
+              "subanswer": "Japan",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 2,
+              "subquestion": "What is the official language of Japan?",
+              "subanswer": "Azerbaijani",
+              "sidecar_triggered": true
+            },
+            {
+              "hop": 3,
+              "final_answer": "Azerbaijani"
+            }
+          ]
+        ]
+      },
+      "gate": {
+        "rule": "MQuAKE-CF-3k (N=500 2/3/4-hop, zero-oracle iterative loop) Single-Hop Efficacy>=0.98 AND Multi-Hop Acc>=0.42 (+35 pp vs base, L4)",
+        "passed": false
+      },
+      "time_s": 1371.85
+    }
+  },
+  "errors": {},
+  "tracebacks": {},
+  "verdict": {
+    "gates": {
+      "1_counterfact": true,
+      "2_zsre": true,
+      "3_mquake_cf_3k": false
+    },
+    "overall": "KILL",
+    "failed": [
+      "3_mquake_cf_3k"
+    ],
+    "missing": [],
+    "time_capped": false,
+    "has_errors": false,
+    "hygiene_ok": true
+  }
+}

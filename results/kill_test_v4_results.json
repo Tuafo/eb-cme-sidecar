@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "version": "v4",
+    "codename": "MC-DST x ZVSM-v4",
+    "mode": "l4",
+    "device": "cuda",
+    "seed": 0,
+    "cfg": {
+      "T": 512,
+      "n_train_docs": 32,
+      "n_val_docs": 8,
+      "n_test_docs": 16,
+      "vsm_n_facts": 100000,
+      "vsm_batch": 10000,
+      "vsm_trees": 20,
+      "vsm_parity_n": 512,
+      "vsm_para_test": 240,
+      "vsm_r_ent": 256,
+      "vsm_d_mid": 64,
+      "dper_m": 768,
+      "dper_dproj": 256,
+      "dper_f_batch": 100,
+      "dper_n_batch": 4,
+      "dper_f_unk": 150,
+      "dper_f_conf": 64,
+      "ratti_d": 128,
+      "ratti_episodes": 30,
+      "ratti_rules": 24,
+      "ratti_k_list": [
+        4,
+        8,
+        16
+      ],
+      "landauer_rare": 50,
+      "landauer_rep": 250,
+      "landauer_rounds": 10,
+      "landauer_k_per_round": 4,
+      "bsks_anchors": 1024,
+      "bsks_val_anchors": 256,
+      "bsks_n_ent": 50,
+      "bsks_r_sem": 128,
+      "bsks_r_fiber": 256,
+      "bsks_r_ts": 256,
+      "max_seconds": 1800
+    },
+    "max_seconds": 1800,
+    "torch": "2.14.1+cu130",
+    "time_capped": false,
+    "data": "wikitext-2-raw-v1 (strict train=prior/anchors/concepts, val=conformal_cal, test=heldout_ppl)",
+    "n_shared_1token_concepts": 512,
+    "elapsed_s": 495.3,
+    "peak_vram_gb": 11.259,
+    "model": "Qwen/Qwen2.5-1.5B"
+  },
+  "gates": {
+    "1_padic_vsm_scale": "Dense Cholesky parity < 1e-12 AND 100k (480 smoke) sequential exact recall >= 0.995 (0.98 smoke) AND forgetting <= 0.005 AND exact 0-ULP 10k unlearn (ulp == 0) AND WikiText PPL ratio <= 1.002 AND zero-shot unseen-template paraphrase >= 0.85 (L4)",
+    "2_dper_csiszar_gate": "DPER-0ULP exact fact recall >= 0.99 (0.98 smoke) AND forgetting == 0.0 AND WikiText-2 test PPL ratio <= 1.002 AND Dual-Resolvent I_M OOD/unlearned AUROC >= 0.99 AND 0-ULP unlearn & permutation (ulp == 0) AND revert == 0.0",
+    "3_ratti_0ulp_backtrack": "RATTI-0ULP valid post-branch lemma retention >= 0.95 AND falsified excision >= 0.95 AND max_ulp_diff == 0 AND excise latency < 0.1 ms (L4) / < 2.0 ms (CPU smoke) AND joint backtracking beats prefix rollback & Wait-CoT",
+    "4_landauer_venting": "Cortical-prior Landauer rare 1-shot recall >= 0.90 (0.85 smoke) AND exceeds uniform decay by >= +0.20 AND repeat recall >= 0.95 (0.90 smoke) AND strictly lower Landauer KL erasure at identical capacity cap",
+    "5_bsks_gcos_teleport": "MC-DST x Schur-Adelic 0.5B->1.5B multi-token exact >= 0.94 (0.85 smoke) AND cross-tokenizer 0.5B->SmolLM2 multi-token exact >= 0.90 (0.75 smoke) AND unseen paraphrase >= 0.80 (L4) AND MC-DST norm & post-restoration err < 1e-12 AND WikiText-2 test PPL <= 1.002 AND Block-Schur unlearn/merge < 1e-10"
+  },
+  "results": {
+    "1_padic_vsm_scale": {
+      "cholesky_parity": {
+        "max_abs_y": 1.7763568394002505e-15,
+        "max_abs_var": 3.9540853230546347e-16,
+        "max_abs_lev": 4.440892098500626e-16,
+        "purity_collision_weight_ratio": 4.999875409485306e-05
+      },
+      "scale_test": {
+        "n_facts": 100000,
+        "n_batches": 10,
+        "n_trees": 20,
+        "extract_s": 312.97,
+        "fit_s": 2.85,
+        "base_fact_acc": 0.003,
+        "exact_recall_all": 1.0,
+        "batch0_acc_initial": 1.0,
+        "batch0_acc_final": 1.0,
+        "forgetting": 0.0,
+        "n_unlearned": 10000,
+        "unlearn_max_abs_diff": 0.0,
+        "unlearn_max_ulp_diff": 0,
+        "wikitext_test_base_ppl": 25.585774249246906,
+        "wikitext_test_vsm_ppl": 25.585774249246906,
+        "wikitext_test_ppl_ratio": 1.0,
+        "precision_excess_stored_mean": 200000.96472769504,
+        "precision_excess_ood_mean": 0.007532510311199654,
+        "precision_excess_ood_auroc": 1.0
+      },
+      "zero_shot_unseen_paraphrases": {
+        "n_test_facts": 240,
+        "zvsm_v3_exact_acc": 1.0,
+        "zvsm_v3_unseen_template_paraphrase_acc": 0.95,
+        "zvsm_v3_seen_template_paraphrase_acc": 0.9833333333333333,
+        "same_entity_wrong_rel_auroc": 0.945,
+        "entity_paraphrase_mean_cos": 1.0,
+        "relation_paraphrase_mean_cos": 0.43173256516456604
+      },
+      "real_entity_rare_template_subtest": {
+        "n_facts": 32,
+        "real_entity_paraphrase_mean_cos": 1.0,
+        "real_entity_exact_acc": 1.0,
+        "real_entity_unseen_rare_template_acc": 0.65625
+      },
+      "gate": {
+        "rule": "Dense Cholesky parity < 1e-12 AND 100k (480 smoke) sequential exact recall >= 0.995 (0.98 smoke) AND forgetting <= 0.005 AND exact 0-ULP 10k unlearn (ulp == 0) AND WikiText PPL ratio <= 1.002 AND zero-shot unseen-template paraphrase >= 0.85 (L4)",
+        "passed": true
+      },
+      "time_s": 359.82
+    },
+    "2_dper_csiszar_gate": {
+      "calibration_val_only": {
+        "I_crit": 0.784132709183716,
+        "soft_width": 0.196033177295929,
+        "tau_crit": 241.36997207063763,
+        "val_I_quantile": 0.6818545297249705,
+        "val_I_max": 0.6925205934133969
+      },
+      "batch_accs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_acc": 1.0,
+      "forgetting": 0.0,
+      "permutation_max_abs_diff": 0.0,
+      "permutation_max_ulp_diff": 0,
+      "wikitext_test": {
+        "base_ppl": 8.246711801646258,
+        "dper_gated_ppl": 8.246711801646258,
+        "dper_ppl_ratio": 1.0,
+        "dper_false_trigger_rate": 0.0,
+        "dper_ungated_ppl": 1569.0031033110574,
+        "dper_ungated_ppl_ratio": 190.25802538629318,
+        "naive_tauM_gated_ppl": 8.246711801646258,
+        "naive_tauM_ppl_ratio": 1.0,
+        "naive_tauM_false_trigger_rate": 0.0
+      },
+      "epistemic_auroc": {
+        "I_M_known_vs_ood": 1.0,
+        "I_M_known_vs_wikitext": 1.0,
+        "I_M_retained_vs_unlearned": 1.0,
+        "raw_primal_tauM_inverted_bug": 0.0,
+        "I_M_known_mean": 3.2295604659492527,
+        "I_M_ood_mean": 1.5492079879590597,
+        "I_M_wikitext_mean": 0.5552427894521399,
+        "conflict_vs_known_entropy_auroc": 0.998046875,
+        "conflict_vs_ood_I_M_auroc": 1.0
+      },
+      "unlearning": {
+        "max_abs_logit_diff": 0.0,
+        "max_ulp_logit_diff": 0,
+        "revert_drift_snapshot": 0.0,
+        "revert_drift_empty": 0.0,
+        "I_M_unlearned_mean": 1.22232314802311
+      },
+      "gate": {
+        "rule": "DPER-0ULP exact fact recall >= 0.99 (0.98 smoke) AND forgetting == 0.0 AND WikiText-2 test PPL ratio <= 1.002 AND Dual-Resolvent I_M OOD/unlearned AUROC >= 0.99 AND 0-ULP unlearn & permutation (ulp == 0) AND revert == 0.0",
+        "passed": true
+      },
+      "time_s": 3.07
+    },
+    "3_ratti_0ulp_backtrack": {
+      "per_contradiction_count": {
+        "k_4": {
+          "ratti_post_branch_retention": 1.0,
+          "ratti_falsified_excision_rate": 0.9833333333333333,
+          "ratti_joint_backtrack_score": 0.9833333333333333,
+          "prefix_rollback_no_replay_retention": 0.0035185185185185185,
+          "prefix_rollback_replay_steps_per_excise": 13.733333333333333,
+          "deltanet_post_branch_retention": 0.0517594537815126
+        },
+        "k_8": {
+          "ratti_post_branch_retention": 1.0,
+          "ratti_falsified_excision_rate": 0.9708333333333333,
+          "ratti_joint_backtrack_score": 0.9708333333333333,
+          "prefix_rollback_no_replay_retention": 0.004305555555555555,
+          "prefix_rollback_replay_steps_per_excise": 16.904166666666665,
+          "deltanet_post_branch_retention": 0.03958333333333333
+        },
+        "k_16": {
+          "ratti_post_branch_retention": 1.0,
+          "ratti_falsified_excision_rate": 0.9805555555555556,
+          "ratti_joint_backtrack_score": 0.9805555555555556,
+          "prefix_rollback_no_replay_retention": 0.005555555555555555,
+          "prefix_rollback_replay_steps_per_excise": 16.53611111111111,
+          "deltanet_post_branch_retention": 0.053030303030303025
+        }
+      },
+      "wait_cot_post_branch_acc": 1.0,
+      "wait_cot_falsified_excision_rate": 0.0,
+      "wait_cot_joint_backtrack_score": 0.0,
+      "excise_latency_ms_median": 0.06783624999684434,
+      "excise_latency_ms_mean": 0.06766671990658533,
+      "excise_latency_ms_p95": 0.07847500000934815,
+      "zero_ulp_verification": {
+        "max_int64_S_Z_diff": 0,
+        "max_fp64_ulp_diff": 0,
+        "max_fp64_abs_diff": 0.0
+      },
+      "gate": {
+        "rule": "RATTI-0ULP valid post-branch lemma retention >= 0.95 AND falsified excision >= 0.95 AND max_ulp_diff == 0 AND excise latency < 0.1 ms (L4) / < 2.0 ms (CPU smoke) AND joint backtracking beats prefix rollback & Wait-CoT",
+        "passed": true
+      },
+      "time_s": 5.0
+    },
+    "4_landauer_venting": {
+      "capacity_cap_C_max": 420.0,
+      "unconstrained_trace": 10050.0,
+      "n_rare": 50,
+      "n_repeated": 250,
+      "repeats_per_fact": 40,
+      "landauer_isotropic": {
+        "rare_1shot_acc": 1.0,
+        "repeated_acc": 1.0,
+        "final_trace_G": 420.0,
+        "total_landauer_kl_erasure": 231.2355526955896,
+        "last_vent_param": 0.00039325618730159256
+      },
+      "uniform_exponential_decay": {
+        "rare_1shot_acc": 0.02,
+        "repeated_acc": 1.0,
+        "final_trace_G": 420.0,
+        "total_landauer_kl_erasure": 645.526058504639,
+        "last_vent_param": 0.7042363948956607
+      },
+      "rare_retention_gain_pp": 98.0,
+      "gate": {
+        "rule": "Cortical-prior Landauer rare 1-shot recall >= 0.90 (0.85 smoke) AND exceeds uniform decay by >= +0.20 AND repeat recall >= 0.95 (0.90 smoke) AND strictly lower Landauer KL erasure at identical capacity cap",
+        "passed": true
+      },
+      "time_s": 2.81
+    },
+    "5_bsks_gcos_teleport": {
+      "models": {
+        "source": "Qwen/Qwen2.5-0.5B",
+        "cross_tokenizer": "HuggingFaceTB/SmolLM2-1.7B",
+        "target": "Qwen/Qwen2.5-1.5B"
+      },
+      "cross_tokenizer_vocab_sizes": {
+        "source_vocab": 151936,
+        "cross_vocab": 49152
+      },
+      "telescoping_max_abs_err": 0.0,
+      "mcdst_max_norm_err": 3.1086244689504383e-15,
+      "mcdst_max_post_restoration_err": 0.0,
+      "source_self": {
+        "exact": {
+          "exact_acc": 1.0,
+          "multitok_exact_acc": 1.0,
+          "n_multitok": 44,
+          "step0_prefix_acc": 1.0,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.9901147808496348,
+          "mcdst_max_norm_err": 3.3306690738754696e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        },
+        "paraphrase_seen": {
+          "exact_acc": 0.96,
+          "multitok_exact_acc": 0.9772727272727273,
+          "n_multitok": 44,
+          "step0_prefix_acc": 0.96,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.20344923569422638,
+          "mcdst_max_norm_err": 3.219646771412954e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        },
+        "paraphrase_unseen": {
+          "exact_acc": 0.915,
+          "multitok_exact_acc": 0.9090909090909091,
+          "n_multitok": 44,
+          "step0_prefix_acc": 0.915,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.13738478985627894,
+          "mcdst_max_norm_err": 3.1086244689504383e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        }
+      },
+      "same_tokenizer_05b_to_15b": {
+        "v1_linear_procrustes_acc": 0.05,
+        "mcdst_schur_adelic": {
+          "exact": {
+            "exact_acc": 1.0,
+            "multitok_exact_acc": 1.0,
+            "n_multitok": 44,
+            "step0_prefix_acc": 1.0,
+            "nonspace_step0_rate": 1.0,
+            "mean_support": 0.2333864700535668,
+            "mcdst_max_norm_err": 3.1086244689504383e-15,
+            "mcdst_max_post_restoration_err": 0.0
+          },
+          "paraphrase_seen": {
+            "exact_acc": 1.0,
+            "multitok_exact_acc": 1.0,
+            "n_multitok": 44,
+            "step0_prefix_acc": 1.0,
+            "nonspace_step0_rate": 1.0,
+            "mean_support": 0.146097089276082,
+            "mcdst_max_norm_err": 3.4416913763379853e-15,
+            "mcdst_max_post_restoration_err": 0.0
+          },
+          "paraphrase_unseen": {
+            "exact_acc": 0.945,
+            "multitok_exact_acc": 0.9090909090909091,
+            "n_multitok": 44,
+            "step0_prefix_acc": 0.945,
+            "nonspace_step0_rate": 1.0,
+            "mean_support": 0.09167951262254079,
+            "mcdst_max_norm_err": 3.4416913763379853e-15,
+            "mcdst_max_post_restoration_err": 0.0
+          }
+        },
+        "super_identity_unseen_paraphrase_delta": 0.029999999999999916,
+        "gate_cal_val": {
+          "tau_0": 0.03000203438945771,
+          "delta_tau": 0.14549969484158135,
+          "val_support_max": 2.2077285906766233e-06
+        },
+        "wikitext_test_ppl": {
+          "base_ppl": 31.445905358933775,
+          "bsks_ppl": 31.44591489871368,
+          "ppl_ratio": 1.000000303371132
+        },
+        "unlearn_max_abs_logit_diff": 1.7763568394002505e-14
+      },
+      "cross_tokenizer_05b_to_smol": {
+        "exact": {
+          "exact_acc": 1.0,
+          "multitok_exact_acc": 1.0,
+          "n_multitok": 44,
+          "step0_prefix_acc": 1.0,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.21510317496274012,
+          "mcdst_max_norm_err": 2.886579864025407e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        },
+        "paraphrase_seen": {
+          "exact_acc": 0.995,
+          "multitok_exact_acc": 1.0,
+          "n_multitok": 44,
+          "step0_prefix_acc": 0.995,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.10501026271354875,
+          "mcdst_max_norm_err": 2.7755575615628914e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        },
+        "paraphrase_unseen": {
+          "exact_acc": 0.92,
+          "multitok_exact_acc": 0.9090909090909091,
+          "n_multitok": 44,
+          "step0_prefix_acc": 0.92,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.08957656030185251,
+          "mcdst_max_norm_err": 3.3306690738754696e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        },
+        "gate_cal_val": {
+          "tau_0": 0.030001047372341844,
+          "delta_tau": 0.14549984289414872,
+          "val_support_max": 1.0659530718317334e-06
+        },
+        "wikitext_test_ppl": {
+          "base_ppl": 23.26244591407752,
+          "bsks_ppl": 23.26244788208722,
+          "ppl_ratio": 1.0000000846002912
+        },
+        "unlearn_max_abs_logit_diff": 1.0658141036401503e-14
+      },
+      "text_only_entity_hash_ablation": {
+        "text_only_top1": {
+          "exact": 1.0,
+          "paraphrase_seen": 0.515,
+          "paraphrase_unseen": 0.265
+        },
+        "n_llm_forward_passes": 0,
+        "llm_schur_adelic_top1": {
+          "exact": 1.0,
+          "paraphrase_seen": 1.0,
+          "paraphrase_unseen": 0.98
+        },
+        "llm_relation_gain": {
+          "exact": 0.0,
+          "paraphrase_seen": 0.485,
+          "paraphrase_unseen": 0.715
+        },
+        "time_s": 0.901
+      },
+      "cross_species_block_schur_merge": {
+        "schur_R_max_abs_parity": 2.6423307986078726e-14,
+        "merged_on_15b": {
+          "exact_acc": 1.0,
+          "multitok_exact_acc": 1.0,
+          "n_multitok": 44,
+          "step0_prefix_acc": 1.0,
+          "nonspace_step0_rate": 1.0,
+          "mean_support": 0.246149302790137,
+          "mcdst_max_norm_err": 2.7755575615628914e-15,
+          "mcdst_max_post_restoration_err": 0.0
+        }
+      },
+      "gate": {
+        "rule": "MC-DST x Schur-Adelic 0.5B->1.5B multi-token exact >= 0.94 (0.85 smoke) AND cross-tokenizer 0.5B->SmolLM2 multi-token exact >= 0.90 (0.75 smoke) AND unseen paraphrase >= 0.80 (L4) AND MC-DST norm & post-restoration err < 1e-12 AND WikiText-2 test PPL <= 1.002 AND Block-Schur unlearn/merge < 1e-10",
+        "passed": true
+      },
+      "time_s": 19.06
+    }
+  },
+  "errors": {},
+  "tracebacks": {},
+  "verdict": {
+    "gates": {
+      "1_padic_vsm_scale": true,
+      "2_dper_csiszar_gate": true,
+      "3_ratti_0ulp_backtrack": true,
+      "4_landauer_venting": true,
+      "5_bsks_gcos_teleport": true
+    },
+    "overall": "PASS",
+    "failed": [],
+    "missing": [],
+    "time_capped": false,
+    "has_errors": false
+  }
+}
